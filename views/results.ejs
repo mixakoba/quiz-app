@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<h1>შედეგი</h1>
+
+<p>თქვენი ქულაა: <%= score %> / <%= total %></p>
+
+<% if (score === total) { %>
+    <p style="color: green;">🎉 იდეალური შედეგი!</p>
+<% } else { %>
+    <p style="color: orange;">ცადე თავიდან, შეგიძლია უკეთესად!</p>
+<% } %>
+
+<a href="/">თავიდან დაწყება</a>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<h1>ქვიზი</h1>
+
+<form action="/submit" method="POST">
+
+    <% questions.forEach(q => { %>
+        <div>
+            <h3><%= q.text %></h3>
+
+            <% q.options.forEach((option, index) => { %>
+                <label>
+                    <input
+                            type="radio"
+                            name="q<%= q.id %>"
+                            value="<%= index %>"
+                            required
+                    >
+                    <%= option %>
+                </label>
+                <br>
+            <% }) %>
+
+        </div>
+        <hr>
+    <% }) %>
+
+    <button type="submit">Submit</button>
+</form>
+
+<%- include('partials/footer') %>
